@@ -1,309 +1,338 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kafe Yönetim Sistemi - Kafe işletmelerinin yönetimini kolaylaştıran sistem.">
-    <title>Kafe Yönetim Sistemi</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #111827;
-            color: #f9fafb;
-            line-height: 1.6;
-        }
-
-        header {
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #0b1120;
-            border-bottom: 1px solid #273449;
-        }
-
-        .logo {
-            font-size: 22px;
-            font-weight: bold;
-            color: #f59e0b;
-        }
-
-        nav a {
-            color: #d1d5db;
-            text-decoration: none;
-            margin-left: 22px;
-            font-size: 14px;
-        }
-
-        nav a:hover {
-            color: #f59e0b;
-        }
-
-        .hero {
-            min-height: 510px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 70px 20px;
-            background:
-                radial-gradient(circle at top, #35415a 0%, #111827 65%);
-        }
-
-        .hero span {
-            color: #f59e0b;
-            font-weight: bold;
-            letter-spacing: 3px;
-            margin-bottom: 15px;
-        }
-
-        .hero h1 {
-            font-size: clamp(35px, 6vw, 58px);
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            max-width: 650px;
-            color: #cbd5e1;
-            font-size: 17px;
-            margin-bottom: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #f59e0b;
-            color: #111827;
-            padding: 13px 27px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: .2s;
-        }
-
-        .btn:hover {
-            background: #fbbf24;
-            transform: translateY(-2px);
-        }
-
-        section {
-            padding: 75px 8%;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 32px;
-            margin-bottom: 15px;
-        }
-
-        .section-description {
-            text-align: center;
-            color: #9ca3af;
-            margin-bottom: 40px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 22px;
-        }
-
-        .card {
-            background: #1f2937;
-            padding: 28px;
-            border: 1px solid #374151;
-            border-radius: 14px;
-            transition: .2s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: #f59e0b;
-        }
-
-        .card .icon {
-            font-size: 35px;
-            margin-bottom: 15px;
-        }
-
-        .card h3 {
-            color: #fbbf24;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #cbd5e1;
-            font-size: 14px;
-        }
-
-        .about {
-            background: #0b1120;
-        }
-
-        .about-content {
-            max-width: 850px;
-            margin: auto;
-            text-align: center;
-            color: #cbd5e1;
-        }
-
-        .tech-list {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 30px;
-        }
-
-        .tech-list span {
-            background: #273449;
-            color: #fbbf24;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-size: 14px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            background: #070c16;
-            color: #9ca3af;
-            font-size: 13px;
-        }
-
-        @media(max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav a {
-                margin: 0 7px;
-                font-size: 12px;
-            }
-
-            section {
-                padding: 55px 6%;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171411">
+  <meta name="description" content="Kafe Yönetim Sistemi — personel, menü, sipariş, ödeme ve mesai süreçlerini tek bir yerde tanıtan web projesi.">
+  <title>Kafe Yönetim Sistemi | Akıllı Kafe Yönetimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f5f1;
+      --paper: #fffefa;
+      --ink: #211d19;
+      --muted: #777068;
+      --line: #e9e3da;
+      --coffee: #8b5e3c;
+      --coffee-dark: #68442e;
+      --gold: #d6ad7e;
+      --dark: #171411;
+      --dark-2: #211b16;
+      --radius: 22px;
+      --shadow: 0 18px 55px rgba(43, 31, 21, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      height: 82px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 20; background: rgba(247,245,241,.9);
+      backdrop-filter: blur(16px); border-bottom: 1px solid rgba(220,211,200,.7);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: Manrope, sans-serif; }
+    .brand-icon {
+      width: 43px; height: 43px; display: grid; place-items: center; border-radius: 14px;
+      background: #eadfd2; color: var(--coffee-dark); font-size: 22px;
+    }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .08em; }
+    .brand-name span { color: var(--coffee); }
+    .brand-sub { display: block; margin-top: 2px; font: 700 9px "DM Sans",sans-serif; letter-spacing: .19em; color: #93877b; }
+    .nav { display: flex; align-items: center; gap: 30px; color: #625a52; font-size: 13px; font-weight: 600; }
+    .nav a:not(.nav-cta):hover { color: var(--coffee); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--coffee); color: white; border-radius: 999px; padding: 13px 20px;
+      font-size: 13px; font-weight: 700; transition: .2s ease; border: 1px solid var(--coffee);
+    }
+    .nav-cta:hover, .button:hover { background: var(--coffee-dark); transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 0; background: transparent; font-size: 25px; color: var(--ink); }
+    .hero {
+      position: relative; overflow: hidden; isolation: isolate; min-height: 590px; display: flex;
+      align-items: center; border-radius: 0 0 30px 30px; color: white;
+      background:
+        radial-gradient(ellipse at 82% 28%, rgba(181,128,82,.42), transparent 34%),
+        radial-gradient(ellipse at 15% 100%, rgba(111,72,46,.35), transparent 40%),
+        linear-gradient(120deg, #171411 0%, #282019 58%, #493321 100%);
+    }
+    .hero::before {
+      content: "☕"; position: absolute; z-index: -1; right: 7%; bottom: -105px;
+      font-size: clamp(250px, 34vw, 440px); line-height: 1; opacity: .09; transform: rotate(-14deg);
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: -1; width: 430px; height: 430px; border-radius: 50%;
+      border: 1px solid rgba(231,194,153,.15); right: 7%; top: 10%;
+      box-shadow: 0 0 0 45px rgba(231,194,153,.025), 0 0 0 90px rgba(231,194,153,.02);
+    }
+    .hero-content { max-width: 700px; padding: 92px 0 105px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: #d7b38d; font-size: 10px; font-weight: 800; letter-spacing: .23em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    h1, h2, h3 { font-family: Manrope, sans-serif; }
+    .hero h1 { font-size: clamp(42px, 6.5vw, 76px); line-height: 1.04; letter-spacing: -.065em; margin: 25px 0 22px; font-weight: 800; }
+    .hero h1 em { color: #d9b18a; font-style: normal; }
+    .hero p { max-width: 570px; color: #d4cbc2; font-size: 16px; line-height: 1.85; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 32px; }
+    .button-light { background: #e0bd98; border-color: #e0bd98; color: #261c15; }
+    .button-light:hover { background: #edcda9; border-color: #edcda9; }
+    .button-outline { background: transparent; border-color: rgba(255,255,255,.3); color: white; }
+    .button-outline:hover { background: rgba(255,255,255,.1); }
+    .hero-note { margin-top: 46px; color: #a99c90; font-size: 11px; letter-spacing: .04em; }
+    .hero-note span { color: #d8b28b; padding: 0 8px; }
+    .section { padding: 100px 0; }
+    .section-head { max-width: 660px; margin: 0 auto 48px; text-align: center; }
+    .section-head .eyebrow { color: var(--coffee); }
+    .section-head h2 { font-size: clamp(29px, 4vw, 43px); letter-spacing: -.05em; line-height: 1.13; margin: 17px 0 14px; }
+    .section-head p { color: var(--muted); font-size: 14px; line-height: 1.8; margin: 0; }
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .feature {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      padding: 27px 24px; min-height: 225px; transition: .25s ease;
+    }
+    .feature:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: #d9c4ae; }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center;
+      background: #f0e7dd; color: var(--coffee-dark); font-size: 22px;
+    }
+    .feature h3 { font-size: 16px; margin: 22px 0 9px; letter-spacing: -.02em; }
+    .feature p { color: var(--muted); font-size: 12px; line-height: 1.8; margin: 0; }
+    .roles-section { background: #eee9e2; }
+    .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .role-card { background: #fffdfa; border: 1px solid #e5ddd3; border-radius: 20px; padding: 30px; }
+    .role-top { display: flex; justify-content: space-between; align-items: center; }
+    .role-number { color: #b8a99a; font: 700 11px Manrope,sans-serif; letter-spacing: .12em; }
+    .role-card h3 { font-size: 21px; margin: 23px 0 10px; }
+    .role-card p { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0; }
+    .role-list { list-style: none; padding: 18px 0 0; margin: 18px 0 0; border-top: 1px solid var(--line); }
+    .role-list li { color: #655b52; font-size: 12px; margin: 9px 0; }
+    .role-list li::before { content: "✓"; color: var(--coffee); font-weight: 800; margin-right: 9px; }
+    .about-panel {
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 55px; align-items: center;
+      padding: 55px; border-radius: 25px; background: var(--dark); color: white; overflow: hidden;
+      position: relative;
+    }
+    .about-panel::after { content: "✳"; position: absolute; right: 2%; bottom: -105px; font-size: 330px; color: rgba(214,173,126,.07); }
+    .about-copy, .tech-card { position: relative; z-index: 1; }
+    .about-copy .eyebrow { color: #d6ad7e; }
+    .about-copy h2 { font-size: clamp(29px, 3.7vw, 41px); line-height: 1.15; letter-spacing: -.05em; margin: 18px 0; }
+    .about-copy p { color: #c2b8ae; font-size: 13px; line-height: 1.9; max-width: 520px; }
+    .tech-card { padding: 25px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.045); border-radius: 18px; }
+    .tech-card h3 { margin: 0 0 20px; font-size: 14px; color: #e8d5c2; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tech-list span { border: 1px solid rgba(218,180,143,.25); background: rgba(218,180,143,.08); color: #e2c5a5; border-radius: 999px; padding: 9px 13px; font-size: 11px; font-weight: 700; }
+    .closing { text-align: center; padding: 85px 20px 95px; }
+    .closing h2 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.05em; margin: 15px 0; }
+    .closing p { max-width: 540px; margin: 0 auto 25px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    footer { background: #171411; color: #a99d92; padding: 28px 0; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .footer-brand { color: #f4eee7; font: 800 12px Manrope,sans-serif; letter-spacing: .1em; }
+    .footer-brand span { color: #d6ad7e; }
+    .back-top { color: #d6ad7e; }
+    @media (max-width: 900px) {
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-panel { grid-template-columns: 1fr; gap: 30px; padding: 42px; }
+      .hero::after { right: -15%; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 32px, 1160px); }
+      .topbar { height: 70px; }
+      .menu-toggle { display: block; }
+      .nav {
+        display: none; position: absolute; top: 69px; left: 0; right: 0; padding: 18px 22px 22px;
+        background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 18px;
+      }
+      .nav.open { display: flex; }
+      .nav-cta { text-align: center; }
+      .hero { min-height: 570px; border-radius: 0 0 22px 22px; }
+      .hero-content { padding: 76px 0 80px; }
+      .hero h1 { font-size: clamp(42px, 12vw, 60px); }
+      .hero p { font-size: 14px; }
+      .hero::before { right: -80px; bottom: -45px; font-size: 250px; }
+      .hero::after { width: 260px; height: 260px; right: -110px; top: 20%; }
+      .section { padding: 72px 0; }
+      .section-head { margin-bottom: 32px; }
+      .feature-grid, .role-grid { grid-template-columns: 1fr; }
+      .feature { min-height: auto; }
+      .about-panel { padding: 30px 23px; }
+      .closing { padding: 68px 16px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
-
 <body>
+  <header class="topbar">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between">
+      <a class="brand" href="#anasayfa" aria-label="Kafe Yönetim Sistemi ana sayfa">
+        <span class="brand-icon">☕</span>
+        <span><span class="brand-name">KAFE <span>YÖNETİM</span></span><small class="brand-sub">AKILLI İŞLETME ÇÖZÜMÜ</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç veya kapat" aria-expanded="false">☰</button>
+      <nav class="nav" id="mainNav">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#roller">Kullanıcı rolleri</a>
+        <a href="#hakkinda">Proje hakkında</a>
+        <a class="nav-cta" href="#ozellikler">Projeyi keşfet <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-    <div class="logo">☕ Kafe Yönetim Sistemi</div>
-
-    <nav>
-        <a href="#anasayfa">Ana Sayfa</a>
-        <a href="#ozellikler">Bölümler</a>
-        <a href="#hakkimizda">Hakkında</a>
-    </nav>
-</header>
-
-<main>
-
-    <section class="hero" id="anasayfa">
-        <span>MODERN KAFE YÖNETİMİ</span>
-
-        <h1>Kafe Yönetim Sistemi</h1>
-
-        <p>
-            Kafe işletmelerinin yönetim süreçlerini tek bir sistem
-            altında bir araya getirmeyi amaçlayan kullanıcı dostu
-            yönetim projesi.
-        </p>
-
-        <a href="#ozellikler" class="btn">
-            Projeyi Keşfet
-        </a>
-    </section>
-
-    <section id="ozellikler">
-
-        <h2 class="section-title">Sistem Bölümleri</h2>
-
-        <p class="section-description">
-            Proje içerisinde yer alan temel kullanıcı ve yönetim bölümleri.
-        </p>
-
-        <div class="cards">
-
-            <div class="card">
-                <div class="icon">👨‍💼</div>
-                <h3>Yönetici Paneli</h3>
-                <p>
-                    Yönetim işlemleri için ayrılmış admin bölümünü
-                    içerir.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="icon">🧑‍🍳</div>
-                <h3>Garson Bölümü</h3>
-                <p>
-                    Garson kullanıcılarına yönelik sistem bölümüdür.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="icon">💳</div>
-                <h3>Kasiyer Bölümü</h3>
-                <p>
-                    Kasa ve ödeme süreçlerine yönelik kullanıcı
-                    bölümüdür.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="icon">📋</div>
-                <h3>Devam Takibi</h3>
-                <p>
-                    Projede bulunan attendance modülü üzerinden
-                    devam takibi işlemlerine yönelik yapı.
-                </p>
-            </div>
-
+  <main id="anasayfa">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Modern kafe yönetimi</span>
+          <h1>İşletmenizin<br>tüm ritmi <em>tek yerde.</em></h1>
+          <p>Personel, menü, sipariş ve ödeme süreçlerini bir araya getiren Kafe Yönetim Sistemi ile günlük operasyonları daha düzenli takip edin.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#ozellikler">Sistemi keşfet <span>→</span></a>
+            <a class="button button-outline" href="#hakkinda">Proje hakkında</a>
+          </div>
+          <div class="hero-note">PERSONEL YÖNETİMİ <span>•</span> SİPARİŞ TAKİBİ <span>•</span> GÜNLÜK OPERASYON</div>
         </div>
+      </div>
     </section>
 
-    <section class="about" id="hakkimizda">
-
-        <h2 class="section-title">Proje Hakkında</h2>
-
-        <div class="about-content">
-            <p>
-                Kafe Yönetim Sistemi, kafe işletmelerindeki farklı
-                kullanıcı bölümlerini bir araya getirmek amacıyla
-                geliştirilmiş bir web projesidir.
-                Yönetici, garson ve kasiyer bölümleri ile
-                düzenli bir sistem yapısı sunmayı hedefler.
-            </p>
-
-            <div class="tech-list">
-                <span>PHP</span>
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>MySQL</span>
-            </div>
+    <section class="section" id="ozellikler">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Sistem özellikleri</span>
+          <h2>Kafe operasyonunuz için temel araçlar</h2>
+          <p>Yönetim ve servis süreçlerini tek bir proje çatısı altında buluşturan modülleri inceleyin.</p>
         </div>
-
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon">♙</div>
+            <h3>Personel yönetimi</h3>
+            <p>Garson ve kasiyer kullanıcı hesaplarını oluşturun, personel listesini ve durumlarını yönetin.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">☕</div>
+            <h3>Menü ve ürünler</h3>
+            <p>Menüye yeni ürünler ekleyin ve ürün fiyatlarını yönetim panelinden takip edin.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">▤</div>
+            <h3>Masa ve sipariş</h3>
+            <p>Garson bölümünden masa numarası, ürün ve adet bilgisiyle sipariş kaydı oluşturun.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">₺</div>
+            <h3>Ödeme takibi</h3>
+            <p>Ödeme bekleyen siparişleri görüntüleyin, nakit veya kart tahsilatını kaydedin.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">◷</div>
+            <h3>Mesai takibi</h3>
+            <p>Personelin günlük mesai başlangıç ve bitiş saatlerini kayıt altına alın.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">▥</div>
+            <h3>Yönetici raporları</h3>
+            <p>Günlük tahsilat, aktif personel ve mesaisi devam eden çalışanlara göz atın.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">♧</div>
+            <h3>Rol bazlı erişim</h3>
+            <p>Yönetici, garson ve kasiyer için görevlerine uygun ayrı bölümler sunun.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">▣</div>
+            <h3>Web tabanlı yapı</h3>
+            <p>PHP ve MySQL altyapısıyla geliştirilen proje yapısını web üzerinden kullanın.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-</main>
+    <section class="section roles-section" id="roller">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Kullanıcı rolleri</span>
+          <h2>Her görev için ayrı çalışma alanı</h2>
+          <p>Sistemdeki kullanıcı rolleri, günlük iş akışındaki farklı sorumluluklara göre düzenlenmiştir.</p>
+        </div>
+        <div class="role-grid">
+          <article class="role-card">
+            <div class="role-top"><div class="feature-icon">♙</div><span class="role-number">01 / YÖNETİM</span></div>
+            <h3>Yönetici</h3>
+            <p>İşletmenin temel yönetim işlemlerini tek noktadan takip eder.</p>
+            <ul class="role-list"><li>Personel hesaplarını yönetme</li><li>Ürün ve fiyat ekleme</li><li>Raporları görüntüleme</li></ul>
+          </article>
+          <article class="role-card">
+            <div class="role-top"><div class="feature-icon">☕</div><span class="role-number">02 / SERVİS</span></div>
+            <h3>Garson</h3>
+            <p>Masa ve sipariş işlemlerini servis akışına uygun şekilde yürütür.</p>
+            <ul class="role-list"><li>Masa numarası belirleme</li><li>Ürün ve adet seçme</li><li>Sipariş kaydı oluşturma</li></ul>
+          </article>
+          <article class="role-card">
+            <div class="role-top"><div class="feature-icon">₺</div><span class="role-number">03 / KASA</span></div>
+            <h3>Kasiyer</h3>
+            <p>Ödeme bekleyen siparişleri görüntüler ve tahsilat işlemini kaydeder.</p>
+            <ul class="role-list"><li>Bekleyen siparişleri listeleme</li><li>Nakit ödeme kaydı</li><li>Kart ödeme kaydı</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<footer>
-    <p>© 2026 Kafe Yönetim Sistemi | Tüm Hakları Saklıdır.</p>
-    <p>Web Tabanlı Kafe Yönetim Projesi</p>
-</footer>
+    <section class="section" id="hakkinda">
+      <div class="container">
+        <div class="about-panel">
+          <div class="about-copy">
+            <span class="eyebrow">Proje hakkında</span>
+            <h2>İyi hizmet,<br>iyi organize edilmiş<br>bir ekiple başlar.</h2>
+            <p>Kafe Yönetim Sistemi; kafe işletmelerindeki yönetici, garson ve kasiyer süreçlerini bir araya getirmek amacıyla geliştirilmiş web tabanlı bir projedir. Personel, ürün, sipariş, ödeme ve mesai takibi modülleriyle temel operasyonların düzenli yürütülmesini hedefler.</p>
+          </div>
+          <div class="tech-card">
+            <h3>Kullanılan teknolojiler</h3>
+            <div class="tech-list"><span>PHP</span><span>MySQL</span><span>HTML5</span><span>CSS3</span><span>Responsive UI</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="closing">
+      <span class="eyebrow">Kafe Yönetim Sistemi</span>
+      <h2>Operasyonunuzu daha yakından tanıyın.</h2>
+      <p>Projenin modüllerini keşfedin ve kafe yönetimi için hazırlanan web uygulamasının genel yapısını inceleyin.</p>
+      <a class="button" href="#anasayfa">Yukarı dön <span>↑</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">KAFE <span>YÖNETİM</span> SİSTEMİ</div>
+      <div>© <span id="year">2026</span> Kafe Yönetim Sistemi · Tüm hakları saklıdır.</div>
+      <a class="back-top" href="#anasayfa">Başa dön ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? '×' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
