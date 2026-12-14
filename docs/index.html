@@ -170,6 +170,43 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
+
+    .feature, .role-card { cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .feature:hover, .role-card:hover, .feature:focus-visible, .role-card:focus-visible {
+      transform: translateY(-5px); box-shadow: 0 18px 42px rgba(43,31,21,.13); border-color: var(--gold); outline: none;
+    }
+    .feature::after, .role-card::after { content: "Ayrıntıları aç ↗"; display:block; margin-top:16px; color:var(--coffee); font-size:12px; font-weight:800; }
+    .demo-overlay { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(15,13,11,.72); backdrop-filter:blur(8px); }
+    .demo-overlay.open { display:flex; }
+    .demo-dialog { width:min(760px,100%); max-height:min(88vh,850px); overflow:auto; background:var(--paper); color:var(--ink); border-radius:24px; box-shadow:0 30px 90px rgba(0,0,0,.35); padding:clamp(22px,4vw,38px); position:relative; }
+    .demo-close { position:absolute; top:16px; right:18px; width:40px; height:40px; border:0; border-radius:50%; background:#eee8df; color:var(--ink); font-size:24px; cursor:pointer; }
+    .demo-kicker { color:var(--coffee); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .demo-dialog h2 { margin:10px 48px 10px 0; font-size:clamp(25px,4vw,36px); }
+    .demo-dialog p { color:var(--muted); line-height:1.7; }
+    .demo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:22px 0; }
+    .demo-stat { padding:17px; background:#f3eee7; border:1px solid var(--line); border-radius:15px; }
+    .demo-stat strong { display:block; font:800 25px Manrope,sans-serif; color:var(--coffee-dark); }
+    .demo-stat span { color:var(--muted); font-size:12px; }
+    .demo-form { display:grid; gap:12px; margin-top:20px; }
+    .demo-form label { display:grid; gap:7px; font-size:13px; font-weight:700; }
+    .demo-form input, .demo-form select { width:100%; padding:13px 14px; border:1px solid var(--line); border-radius:12px; background:white; color:var(--ink); font:inherit; }
+    .demo-note { padding:13px 15px; background:#fff4df; border:1px solid #f0d7a8; color:#72501e; border-radius:12px; font-size:12px; line-height:1.6; }
+    .demo-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .demo-action { border:0; cursor:pointer; border-radius:999px; padding:12px 18px; background:var(--coffee); color:white; font-weight:800; }
+    .demo-action.secondary { background:#eee8df; color:var(--ink); }
+    .demo-list { padding-left:19px; color:var(--muted); line-height:2; }
+    @media(max-width:560px) { .demo-grid { grid-template-columns:1fr 1fr; } .demo-dialog { border-radius:18px; } }
+
+
+    .app-shell{display:grid;grid-template-columns:210px 1fr;min-height:560px;margin:-8px}
+    .app-side{background:#211b16;color:#f8f3ed;padding:22px 14px;border-radius:18px 0 0 18px;display:flex;flex-direction:column;gap:20px}
+    .app-brand{font:800 13px Manrope,sans-serif;color:#e0bd98;letter-spacing:.08em}.app-user{padding:14px 10px;border:1px solid #554536;border-radius:12px;display:grid;gap:4px}.app-user small{color:#c4ad98}
+    .app-side nav{display:grid;gap:6px}.demo-nav{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:#e9dfd4;cursor:pointer;font:600 13px "DM Sans",sans-serif}.demo-nav:hover,.demo-nav.active{background:#4a3829;color:#fff}.demo-nav.logout{margin-top:auto;color:#e0bd98}
+    .app-main{padding:24px;min-width:0;background:#f8f5ef;border-radius:0 18px 18px 0}.app-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.app-top small{color:#8b5e3c;font-weight:800;letter-spacing:.12em;font-size:10px}.app-top h2{margin:5px 0 0;font-size:27px}.demo-pill{font-size:11px;color:#39714b;background:#e4f1e5;padding:8px 11px;border-radius:30px;white-space:nowrap}
+    .app-main .demo-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}.app-main .demo-stat{padding:14px;border-radius:13px;min-width:0}.app-main .demo-stat strong{font-size:20px;overflow-wrap:anywhere}.app-main .demo-stat span,.app-main .demo-stat small{display:block;color:#776d62;font-size:11px}.app-main .demo-stat small{margin-top:4px}
+    .app-card{background:#fff;border:1px solid #e9e3da;border-radius:15px;padding:18px;margin:0 0 14px;min-width:0}.app-card h3{margin:0 0 14px;font-size:16px}.app-columns{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px}.app-table{overflow:auto}.app-table table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}.app-table th,.app-table td{text-align:left;padding:10px 9px;border-bottom:1px solid #eee8df}.app-table th{color:#796c5f;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.mini-btn{border:1px solid #dfd2c2;background:#f7f1e9;color:#68442e;border-radius:8px;padding:6px 8px;font-size:11px;font-weight:700;cursor:pointer}.demo-form{gap:10px}.demo-form input,.demo-form select{min-width:0}.quick-actions{display:flex;flex-wrap:wrap;gap:8px}.status{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800}.status.pending{background:#fff0d7;color:#94621c}.status.paid{background:#e2f2e5;color:#347044}.empty-state{color:#82776d;font-size:13px}.report-bars{display:grid;gap:14px;margin:18px 0}.report-bars div{display:grid;grid-template-columns:55px 1fr auto;gap:10px;align-items:center;font-size:12px}.report-bars b{height:9px;background:#b9875e;border-radius:20px;min-width:2px}.report-bars strong{font-size:12px}
+    @media(max-width:700px){.app-shell{grid-template-columns:1fr}.app-side{border-radius:18px 18px 0 0;padding:14px}.app-side nav{grid-template-columns:repeat(2,minmax(0,1fr))}.app-side .logout{margin-top:0}.app-main{border-radius:0 0 18px 18px;padding:16px}.app-main .demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app-columns{grid-template-columns:1fr}.app-top h2{font-size:22px}}
+
   </style>
 </head>
 <body>
@@ -213,42 +250,42 @@
           <p>Yönetim ve servis süreçlerini tek bir proje çatısı altında buluşturan modülleri inceleyin.</p>
         </div>
         <div class="feature-grid">
-          <article class="feature">
+          <article class="feature" data-demo="Personel yönetimi" role="button" tabindex="0" aria-label="Personel yönetimi ayrıntılarını aç">
             <div class="feature-icon">♙</div>
             <h3>Personel yönetimi</h3>
             <p>Garson ve kasiyer kullanıcı hesaplarını oluşturun, personel listesini ve durumlarını yönetin.</p>
           </article>
-          <article class="feature">
+          <article class="feature" data-demo="Menü ve ürünler" role="button" tabindex="0" aria-label="Menü ve ürünler ayrıntılarını aç">
             <div class="feature-icon">☕</div>
             <h3>Menü ve ürünler</h3>
             <p>Menüye yeni ürünler ekleyin ve ürün fiyatlarını yönetim panelinden takip edin.</p>
           </article>
-          <article class="feature">
+          <article class="feature" data-demo="Masa ve sipariş" role="button" tabindex="0" aria-label="Masa ve sipariş ayrıntılarını aç">
             <div class="feature-icon">▤</div>
             <h3>Masa ve sipariş</h3>
             <p>Garson bölümünden masa numarası, ürün ve adet bilgisiyle sipariş kaydı oluşturun.</p>
           </article>
-          <article class="feature">
+          <article class="feature" data-demo="Ödeme takibi" role="button" tabindex="0" aria-label="Ödeme takibi ayrıntılarını aç">
             <div class="feature-icon">₺</div>
             <h3>Ödeme takibi</h3>
             <p>Ödeme bekleyen siparişleri görüntüleyin, nakit veya kart tahsilatını kaydedin.</p>
           </article>
-          <article class="feature">
+          <article class="feature" data-demo="Mesai takibi" role="button" tabindex="0" aria-label="Mesai takibi ayrıntılarını aç">
             <div class="feature-icon">◷</div>
             <h3>Mesai takibi</h3>
             <p>Personelin günlük mesai başlangıç ve bitiş saatlerini kayıt altına alın.</p>
           </article>
-          <article class="feature">
+          <article class="feature" data-demo="Yönetici raporları" role="button" tabindex="0" aria-label="Yönetici raporları ayrıntılarını aç">
             <div class="feature-icon">▥</div>
             <h3>Yönetici raporları</h3>
             <p>Günlük tahsilat, aktif personel ve mesaisi devam eden çalışanlara göz atın.</p>
           </article>
-          <article class="feature">
+          <article class="feature" data-demo="Rol bazlı erişim" role="button" tabindex="0" aria-label="Rol bazlı erişim ayrıntılarını aç">
             <div class="feature-icon">♧</div>
             <h3>Rol bazlı erişim</h3>
             <p>Yönetici, garson ve kasiyer için görevlerine uygun ayrı bölümler sunun.</p>
           </article>
-          <article class="feature">
+          <article class="feature" data-demo="Web tabanlı yapı" role="button" tabindex="0" aria-label="Web tabanlı yapı ayrıntılarını aç">
             <div class="feature-icon">▣</div>
             <h3>Web tabanlı yapı</h3>
             <p>PHP ve MySQL altyapısıyla geliştirilen proje yapısını web üzerinden kullanın.</p>
@@ -265,19 +302,19 @@
           <p>Sistemdeki kullanıcı rolleri, günlük iş akışındaki farklı sorumluluklara göre düzenlenmiştir.</p>
         </div>
         <div class="role-grid">
-          <article class="role-card">
+          <article class="role-card" data-demo="Yönetici" role="button" tabindex="0" aria-label="Yönetici ayrıntılarını aç">
             <div class="role-top"><div class="feature-icon">♙</div><span class="role-number">01 / YÖNETİM</span></div>
             <h3>Yönetici</h3>
             <p>İşletmenin temel yönetim işlemlerini tek noktadan takip eder.</p>
             <ul class="role-list"><li>Personel hesaplarını yönetme</li><li>Ürün ve fiyat ekleme</li><li>Raporları görüntüleme</li></ul>
           </article>
-          <article class="role-card">
+          <article class="role-card" data-demo="Garson" role="button" tabindex="0" aria-label="Garson ayrıntılarını aç">
             <div class="role-top"><div class="feature-icon">☕</div><span class="role-number">02 / SERVİS</span></div>
             <h3>Garson</h3>
             <p>Masa ve sipariş işlemlerini servis akışına uygun şekilde yürütür.</p>
             <ul class="role-list"><li>Masa numarası belirleme</li><li>Ürün ve adet seçme</li><li>Sipariş kaydı oluşturma</li></ul>
           </article>
-          <article class="role-card">
+          <article class="role-card" data-demo="Kasiyer" role="button" tabindex="0" aria-label="Kasiyer ayrıntılarını aç">
             <div class="role-top"><div class="feature-icon">₺</div><span class="role-number">03 / KASA</span></div>
             <h3>Kasiyer</h3>
             <p>Ödeme bekleyen siparişleri görüntüler ve tahsilat işlemini kaydeder.</p>
@@ -311,6 +348,14 @@
     </section>
   </main>
 
+
+  <div class="demo-overlay" id="demoOverlay" aria-hidden="true">
+    <section class="demo-dialog" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+      <button class="demo-close" id="demoClose" type="button" aria-label="Pencereyi kapat">×</button>
+      <div id="demoContent"></div>
+    </section>
+  </div>
+
   <footer>
     <div class="container footer-inner">
       <div class="footer-brand">KAFE <span>YÖNETİM</span> SİSTEMİ</div>
@@ -333,6 +378,230 @@
       toggle.textContent = '☰';
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const demoOverlay = document.getElementById('demoOverlay');
+    const demoContent = document.getElementById('demoContent');
+    const demoClose = document.getElementById('demoClose');
+    const demoDescriptions = {
+      'Personel yönetimi': ['Personel Yönetimi', 'Personel kayıtlarını, görevleri ve çalışma durumlarını yönetmek için örnek ekran.', ['Toplam personel|12', 'Aktif çalışan|9', 'Bugün izinli|1', 'Açık vardiya|2']],
+      'Menü ve ürünler': ['Menü ve Ürünler', 'Ürün kataloğu ve fiyat listesi için örnek yönetim ekranı.', ['Menü ürünü|28', 'Kategori|6', 'Öne çıkan|4', 'Stok uyarısı|2']],
+      'Masa ve sipariş': ['Masa ve Sipariş', 'Masa durumları ve sipariş akışını inceleyebileceğiniz örnek ekran.', ['Toplam masa|18', 'Dolu masa|7', 'Bekleyen sipariş|5', 'Hazır sipariş|2']],
+      'Ödeme takibi': ['Ödeme Takibi', 'Nakit ve kart tahsilatlarının özetlendiği örnek kasa ekranı.', ['Bekleyen hesap|5', 'Nakit işlem|8', 'Kart işlemi|11', 'Günlük toplam|₺8.450']],
+      'Mesai takibi': ['Mesai Takibi', 'Personelin giriş-çıkış ve vardiya durumları için örnek ekran.', ['Bugün giriş yapan|9', 'Mesaisi süren|6', 'Çıkış yapan|3', 'Eksik kayıt|1']],
+      'Yönetici raporları': ['Yönetici Raporları', 'Günlük operasyonun özetini gösteren örnek rapor ekranı.', ['Günlük ciro|₺8.450', 'Sipariş|42', 'Ort. sepet|₺201', 'Aktif personel|9']],
+      'Rol bazlı erişim': ['Rol Bazlı Erişim', 'Yönetici, garson ve kasiyer için farklı yetki alanları.', ['Yönetici|Tam yetki', 'Garson|Sipariş', 'Kasiyer|Tahsilat', 'Personel|Rol bazlı']],
+      'Web tabanlı yapı': ['Proje Altyapısı', 'Bu GitHub Pages demosu statik HTML/CSS/JavaScript ile çalışır. PHP ve MySQL işlemleri ayrı sunucu gerektirir.', ['Arayüz|HTML5', 'Stil|CSS3', 'Etkileşim|JavaScript', 'Canlı veritabanı|Bağlı değil']],
+      'Yönetici': ['Yönetici Girişi', 'Yönetim alanının örnek giriş ekranı.', ['Personel', 'Ürünler', 'Raporlar']],
+      'Garson': ['Garson Girişi', 'Masa ve sipariş işlemleri için örnek giriş ekranı.', ['Masalar', 'Yeni sipariş', 'Siparişlerim']],
+      'Kasiyer': ['Kasiyer Girişi', 'Ödeme ve tahsilat işlemleri için örnek giriş ekranı.', ['Bekleyen hesaplar', 'Nakit ödeme', 'Kart ödeme']]
+    };
+    function openDemo(name) {
+      const item = demoDescriptions[name] || [name, 'Modül önizlemesi', ['Genel görünüm']];
+      const role = ['Yönetici','Garson','Kasiyer'].includes(name);
+      demoContent.innerHTML = `<span class="demo-kicker">Kafe Yönetim Sistemi · ${role ? 'Kullanıcı alanı' : 'Modül önizlemesi'}</span>
+        <h2 id="demoTitle">${item[0]}</h2><p>${item[1]}</p>
+        ${role ? `<form class="demo-form" id="demoLogin"><label>Kullanıcı adı<input name="username" autocomplete="username" placeholder="Kullanıcı adınızı girin" required></label><label>Şifre<input name="password" type="password" autocomplete="current-password" placeholder="Şifrenizi girin" required></label><div class="demo-note">Bu ekran yalnızca arayüz demosudur. GitHub Pages üzerinde gerçek kullanıcı doğrulaması yapılmaz; girilen bilgiler hiçbir yere gönderilmez.</div><button class="demo-action" type="submit">Demo alanını görüntüle</button></form>` :
+        `<div class="demo-grid">${item[2].map(x => { const [a,b] = x.split('|'); return `<div class="demo-stat"><strong>${b}</strong><span>${a}</span></div>`; }).join('')}</div>
+        <div class="demo-note">Örnek arayüz verileridir; gerçek PHP/MySQL veritabanına bağlı değildir.</div>`}
+        <div class="demo-actions"><button class="demo-action secondary" type="button" id="demoBack">Kapat</button></div>`;
+      demoOverlay.classList.add('open'); demoOverlay.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+      const form = document.getElementById('demoLogin');
+      if (form) form.addEventListener('submit', e => {
+        e.preventDefault();
+        const username = form.elements.username.value.trim();
+        demoContent.innerHTML = `<span class="demo-kicker">Demo oturumu</span><h2 id="demoTitle">Hoş geldiniz, ${username.replace(/[&<>"']/g, '')}</h2><p>${name} alanının örnek kontrol paneli açıldı.</p><div class="demo-grid">${item[2].map(x => `<div class="demo-stat"><strong>✓</strong><span>${x}</span></div>`).join('')}</div><div class="demo-note">Bu bir önizlemedir. Gerçek giriş ve kayıt işlemleri için PHP uygulamasının sunucuya bağlanması gerekir.</div><button class="demo-action secondary" type="button" id="demoBack">Kapat</button>`;
+        document.getElementById('demoBack').addEventListener('click', closeDemo);
+      });
+      const back = document.getElementById('demoBack');
+      if (back) back.addEventListener('click', closeDemo);
+    }
+    function closeDemo() { demoOverlay.classList.remove('open'); demoOverlay.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+    document.querySelectorAll('[data-demo]').forEach(card => {
+      card.addEventListener('click', () => openDemo(card.dataset.demo));
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDemo(card.dataset.demo); } });
+    });
+    demoClose.addEventListener('click', closeDemo);
+    demoOverlay.addEventListener('click', e => { if (e.target === demoOverlay) closeDemo(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDemo(); });
+
   </script>
+
+<script>
+(() => {
+  const overlay = document.getElementById('demoOverlay');
+  const content = document.getElementById('demoContent');
+  if (!overlay || !content) return;
+
+  const KEY = 'kafeYonetimDemo_v2';
+  const seed = {
+    products: [
+      {id:1,name:'Türk Kahvesi',price:60,active:true},
+      {id:2,name:'Çay',price:20,active:true},
+      {id:3,name:'Latte',price:85,active:true},
+      {id:4,name:'Su',price:15,active:true}
+    ],
+    staff: [
+      {id:1,name:'Ayşe Yılmaz',username:'ayse',role:'garson',active:true},
+      {id:2,name:'Mehmet Demir',username:'mehmet',role:'kasiyer',active:true}
+    ],
+    orders: [
+      {id:1001,table:3,productId:1,product:'Türk Kahvesi',qty:2,total:120,status:'pending',createdAt:Date.now()-3600000},
+      {id:1002,table:5,productId:3,product:'Latte',qty:1,total:85,status:'paid',method:'card',createdAt:Date.now()-7200000,paidAt:Date.now()-6800000}
+    ],
+    attendance: []
+  };
+  let db;
+  try { db = JSON.parse(localStorage.getItem(KEY)) || structuredClone(seed); }
+  catch { db = JSON.parse(JSON.stringify(seed)); }
+  let currentRole = 'admin';
+  let currentName = 'Demo Kullanıcısı';
+  let currentView = 'overview';
+
+  const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+  const money = n => Number(n || 0).toLocaleString('tr-TR',{style:'currency',currency:'TRY'});
+  const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const activeStaff = () => db.staff.filter(x => x.active);
+  const pendingOrders = () => db.orders.filter(x => x.status === 'pending');
+  const paidToday = () => db.orders.filter(x => x.status === 'paid' && new Date(x.paidAt || 0).toDateString() === new Date().toDateString()).reduce((a,x)=>a+x.total,0);
+  const roleLabel = r => ({admin:'Yönetici',garson:'Garson',kasiyer:'Kasiyer'}[r] || r);
+  const nav = [
+    ['overview','Genel Bakış','▦','all'],
+    ['products','Ürünler','☕','admin'],
+    ['staff','Personel','♙','admin'],
+    ['orders','Siparişler','▤','all'],
+    ['payments','Ödemeler','₺','kasiyer'],
+    ['attendance','Mesai','◷','all'],
+    ['reports','Raporlar','▥','admin']
+  ];
+  const allowed = item => item[3] === 'all' || item[3] === currentRole;
+  function shell(body) {
+    const links = nav.filter(allowed).map(([id,label,icon]) =>
+      `<button class="demo-nav ${currentView===id?'active':''}" data-view="${id}"><span>${icon}</span>${label}</button>`).join('');
+    content.innerHTML = `
+      <div class="app-shell">
+        <aside class="app-side">
+          <div class="app-brand">☕ <span>KAFE PANELİ</span></div>
+          <div class="app-user"><b>${safe(currentName)}</b><small>${roleLabel(currentRole)} · Demo</small></div>
+          <nav>${links}</nav>
+          <button class="demo-nav logout" data-action="logout">↪ Tanıtım sayfasına dön</button>
+        </aside>
+        <main class="app-main">
+          <div class="app-top"><div><small>KAFE YÖNETİM SİSTEMİ</small><h2>${nav.find(x=>x[0]===currentView)?.[1] || 'Genel Bakış'}</h2></div><span class="demo-pill">● Yerel demo</span></div>
+          ${body}
+        </main>
+      </div>`;
+  }
+  const stat = (label,value,sub='') => `<div class="demo-stat"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div>`;
+  function overview() {
+    const open = db.attendance.filter(x=>!x.out).length;
+    return `<div class="demo-grid">${stat('Bugünkü tahsilat',money(paidToday()))}${stat('Bekleyen sipariş',pendingOrders().length)}${stat('Aktif personel',activeStaff().length)}${stat('Açık mesai',open)}</div>
+      <section class="app-card"><h3>Hızlı işlemler</h3><div class="quick-actions">
+      ${currentRole!=='kasiyer'?'<button class="demo-action" data-view="orders">＋ Sipariş oluştur</button>':''}
+      ${currentRole==='admin'?'<button class="demo-action secondary" data-view="products">☕ Ürün ekle / düzenle</button>':''}
+      ${currentRole==='kasiyer'?'<button class="demo-action secondary" data-view="payments">₺ Ödeme al</button>':''}
+      <button class="demo-action secondary" data-view="attendance">◷ Mesai kaydı</button></div></section>
+      <section class="app-card"><h3>Son siparişler</h3>${ordersTable(db.orders.slice().sort((a,b)=>b.id-a.id).slice(0,6),false)}</section>`;
+  }
+  function products() {
+    return `<div class="app-columns"><section class="app-card"><h3>Yeni ürün ekle</h3><form id="productForm" class="demo-form"><label>Ürün adı<input name="name" required maxlength="80" placeholder="Örn. Cappuccino"></label><label>Fiyat (TL)<input name="price" type="number" min="0.01" step="0.01" required></label><button class="demo-action">Ürünü kaydet</button></form></section>
+    <section class="app-card"><h3>Menü / Ürün listesi</h3><div class="app-table"><table><tr><th>Ürün</th><th>Fiyat</th><th>Durum</th><th>İşlem</th></tr>${db.products.map(p=>`<tr><td>${safe(p.name)}</td><td>${money(p.price)}</td><td>${p.active?'Aktif':'Pasif'}</td><td><button class="mini-btn" data-action="toggle-product" data-id="${p.id}">${p.active?'Pasifleştir':'Etkinleştir'}</button></td></tr>`).join('')}</table></div></section></div>`;
+  }
+  function staff() {
+    return `<div class="app-columns"><section class="app-card"><h3>Personel ekle</h3><form id="staffForm" class="demo-form"><label>Ad soyad<input name="name" required maxlength="80"></label><label>Kullanıcı adı<input name="username" required maxlength="40"></label><label>Görev<select name="role"><option value="garson">Garson</option><option value="kasiyer">Kasiyer</option></select></label><button class="demo-action">Personel ekle</button></form><p class="demo-note">Demo ortamında parola tutulmaz ve gerçek hesap oluşturulmaz.</p></section>
+    <section class="app-card"><h3>Personel listesi</h3><div class="app-table"><table><tr><th>Ad</th><th>Kullanıcı</th><th>Görev</th><th>Durum</th><th></th></tr>${db.staff.map(s=>`<tr><td>${safe(s.name)}</td><td>${safe(s.username)}</td><td>${roleLabel(s.role)}</td><td>${s.active?'Aktif':'Pasif'}</td><td><button class="mini-btn" data-action="toggle-staff" data-id="${s.id}">${s.active?'Pasifleştir':'Etkinleştir'}</button></td></tr>`).join('')}</table></div></section></div>`;
+  }
+  function orderForm() {
+    const products = db.products.filter(p=>p.active);
+    return `<div class="app-columns"><section class="app-card"><h3>Yeni sipariş</h3>${products.length?`<form id="orderForm" class="demo-form"><label>Masa numarası<input name="table" type="number" min="1" max="99" required></label><label>Ürün<select name="productId">${products.map(p=>`<option value="${p.id}">${safe(p.name)} — ${money(p.price)}</option>`).join('')}</select></label><label>Adet<input name="qty" type="number" min="1" max="50" value="1" required></label><button class="demo-action">Siparişi oluştur</button></form>`:'<p>Önce aktif bir ürün ekleyin.</p>'}</section><section class="app-card"><h3>Masa özeti</h3><div class="demo-grid">${stat('Açık sipariş',pendingOrders().length)}${stat('Toplam masa',18)}</div><p class="demo-note">Sipariş oluşturulduğunda ödeme bekleyenler listesine eklenir.</p></section></div><section class="app-card"><h3>Sipariş geçmişi</h3>${ordersTable(db.orders.slice().sort((a,b)=>b.id-a.id),false)}</section>`;
+  }
+  function ordersTable(rows, withPay) {
+    if (!rows.length) return '<p class="empty-state">Gösterilecek sipariş yok.</p>';
+    return `<div class="app-table"><table><tr><th>No</th><th>Masa</th><th>Ürün</th><th>Adet</th><th>Tutar</th><th>Durum</th>${withPay?'<th>Ödeme</th>':''}</tr>${rows.map(o=>`<tr><td>#${o.id}</td><td>${o.table}</td><td>${safe(o.product)}</td><td>${o.qty}</td><td>${money(o.total)}</td><td><span class="status ${o.status}">${o.status==='paid'?'Ödendi':'Bekliyor'}</span></td>${withPay&&o.status==='pending'?`<td><button class="mini-btn" data-action="pay" data-id="${o.id}" data-method="cash">Nakit</button> <button class="mini-btn" data-action="pay" data-id="${o.id}" data-method="card">Kart</button></td>`:withPay?'<td>—</td>':''}</tr>`).join('')}</table></div>`;
+  }
+  function payments() {
+    return `<div class="demo-grid">${stat('Ödeme bekleyen',pendingOrders().length)}${stat('Bugünkü tahsilat',money(paidToday()))}</div><section class="app-card"><h3>Bekleyen ödemeler</h3>${ordersTable(pendingOrders(),true)}</section><section class="app-card"><h3>Son tahsilatlar</h3>${ordersTable(db.orders.filter(o=>o.status==='paid').slice().sort((a,b)=>b.id-a.id),false)}</section>`;
+  }
+  function attendance() {
+    const active = db.attendance.find(x=>x.user===currentName&&!x.out);
+    return `<section class="app-card"><h3>Mesai durumum</h3><div class="demo-grid">${stat('Durum',active?'Mesai devam ediyor':'Mesai kapalı')}${stat('Bugünkü kayıt',db.attendance.filter(x=>x.user===currentName&&new Date(x.in).toDateString()===new Date().toDateString()).length)}</div><button class="demo-action" data-action="attendance">${active?'Çıkış yap':'Mesaiye giriş yap'}</button></section>
+    <section class="app-card"><h3>Mesai kayıtları</h3><div class="app-table"><table><tr><th>Personel</th><th>Giriş</th><th>Çıkış</th></tr>${db.attendance.slice().reverse().map(a=>`<tr><td>${safe(a.user)}</td><td>${new Date(a.in).toLocaleString('tr-TR')}</td><td>${a.out?new Date(a.out).toLocaleString('tr-TR'):'Devam ediyor'}</td></tr>`).join('')||'<tr><td colspan="3">Henüz kayıt yok.</td></tr>'}</table></div></section>`;
+  }
+  function reports() {
+    const paid = db.orders.filter(o=>o.status==='paid');
+    const total = paid.reduce((a,o)=>a+o.total,0);
+    const cash = paid.filter(o=>o.method==='cash').reduce((a,o)=>a+o.total,0);
+    const card = paid.filter(o=>o.method==='card').reduce((a,o)=>a+o.total,0);
+    return `<div class="demo-grid">${stat('Toplam tahsilat',money(total))}${stat('Nakit',money(cash))}${stat('Kart',money(card))}${stat('Sipariş sayısı',db.orders.length)}</div>
+      <section class="app-card"><h3>Satış özeti</h3><div class="report-bars"><div><span>Nakit</span><b style="width:${total?cash/total*100:0}%"></b><strong>${money(cash)}</strong></div><div><span>Kart</span><b style="width:${total?card/total*100:0}%"></b><strong>${money(card)}</strong></div></div><button class="demo-action secondary" data-action="export">CSV raporunu indir</button></section>
+      <section class="app-card"><h3>Mesai kayıtları</h3><p>${db.attendance.length} mesai hareketi kayıtlı.</p></section>`;
+  }
+  function render() {
+    const views = {overview,products,staff,orders:orderForm,payments,attendance,reports};
+    shell((views[currentView] || overview)());
+  }
+  function openRole(role) {
+    currentRole = role; currentName = role==='admin'?'Demo Yönetici':role==='garson'?'Demo Garson':'Demo Kasiyer';
+    currentView = 'overview'; overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; render();
+  }
+  function openFeature(name) {
+    if (name.includes('Ürün') || name.includes('Menü')) { currentRole='admin'; currentName='Demo Yönetici'; currentView='products'; }
+    else if (name.includes('Personel')) { currentRole='admin'; currentName='Demo Yönetici'; currentView='staff'; }
+    else if (name.includes('Sipariş') || name.includes('Masa')) { currentRole='garson'; currentName='Demo Garson'; currentView='orders'; }
+    else if (name.includes('Ödeme')) { currentRole='kasiyer'; currentName='Demo Kasiyer'; currentView='payments'; }
+    else if (name.includes('Mesai')) { currentRole='garson'; currentName='Demo Garson'; currentView='attendance'; }
+    else if (name.includes('Rapor')) { currentRole='admin'; currentName='Demo Yönetici'; currentView='reports'; }
+    else { currentRole='admin'; currentName='Demo Yönetici'; currentView='overview'; }
+    overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; render();
+  }
+  document.querySelectorAll('[data-demo]').forEach(card => {
+    card.addEventListener('click', e => {
+      e.stopImmediatePropagation();
+      const name=card.dataset.demo;
+      if (['Yönetici','Garson','Kasiyer'].includes(name)) openRole(name==='Yönetici'?'admin':name==='Garson'?'garson':'kasiyer');
+      else openFeature(name);
+    }, true);
+  });
+
+  content.addEventListener('click', e => {
+    const view=e.target.closest('[data-view]');
+    if (view) { currentView=view.dataset.view; render(); return; }
+    const action=e.target.closest('[data-action]');
+    if (!action) return;
+    const id=Number(action.dataset.id);
+    if (action.dataset.action==='logout') { overlay.classList.remove('open'); overlay.setAttribute('aria-hidden','true'); document.body.style.overflow=''; return; }
+    if (action.dataset.action==='toggle-product') { const p=db.products.find(x=>x.id===id); if(p)p.active=!p.active; }
+    if (action.dataset.action==='toggle-staff') { const s=db.staff.find(x=>x.id===id); if(s)s.active=!s.active; }
+    if (action.dataset.action==='pay') { const o=db.orders.find(x=>x.id===id); if(o&&o.status==='pending'){o.status='paid';o.method=action.dataset.method;o.paidAt=Date.now();} }
+    if (action.dataset.action==='attendance') { const a=db.attendance.find(x=>x.user===currentName&&!x.out); if(a)a.out=Date.now(); else db.attendance.push({user:currentName,in:Date.now(),out:null}); }
+    if (action.dataset.action==='export') {
+      const csv=['Sipariş,Masa,Ürün,Adet,Tutar,Durum,Ödeme',...db.orders.map(o=>[o.id,o.table,`"${o.product}"`,o.qty,o.total,o.status,o.method||''].join(','))].join('\n');
+      const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})); const a=document.createElement('a');a.href=url;a.download='kafe-satis-raporu.csv';a.click();URL.revokeObjectURL(url);return;
+    }
+    save(); render();
+  });
+  content.addEventListener('submit', e => {
+    e.preventDefault();
+    const f=e.target, data=new FormData(f);
+    if(f.id==='productForm') {
+      const name=String(data.get('name')||'').trim(), price=Number(data.get('price'));
+      if(!name||!Number.isFinite(price)||price<=0)return alert('Ürün adı ve geçerli fiyat girin.');
+      db.products.push({id:Date.now(),name,price,active:true});
+    } else if(f.id==='staffForm') {
+      const name=String(data.get('name')||'').trim(), username=String(data.get('username')||'').trim();
+      if(!name||!username)return alert('Personel bilgilerini kontrol edin.');
+      if(db.staff.some(s=>s.username.toLowerCase()===username.toLowerCase()))return alert('Bu kullanıcı adı zaten kullanılıyor.');
+      db.staff.push({id:Date.now(),name,username,role:String(data.get('role')),active:true});
+    } else if(f.id==='orderForm') {
+      const p=db.products.find(x=>x.id===Number(data.get('productId'))&&x.active);
+      const table=Number(data.get('table')), qty=Number(data.get('qty'));
+      if(!p||table<1||qty<1)return alert('Masa, ürün ve adet bilgilerini kontrol edin.');
+      db.orders.push({id:Math.max(1000,...db.orders.map(o=>o.id))+1,table,productId:p.id,product:p.name,qty,total:p.price*qty,status:'pending',createdAt:Date.now()});
+    }
+    save(); render();
+  });
+  // Prevent old static preview handler from being the only response; cards now launch the app above.
+})();
+</script>
+
 </body>
 </html>
