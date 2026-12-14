@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kafe Yönetim Sistemi - Kafe işletmelerinin yönetimini kolaylaştıran sistem.">
+    <title>Kafe Yönetim Sistemi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111827;
+            color: #f9fafb;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0b1120;
+            border-bottom: 1px solid #273449;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #f59e0b;
+        }
+
+        nav a {
+            color: #d1d5db;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #f59e0b;
+        }
+
+        .hero {
+            min-height: 510px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 70px 20px;
+            background:
+                radial-gradient(circle at top, #35415a 0%, #111827 65%);
+        }
+
+        .hero span {
+            color: #f59e0b;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 58px);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: #cbd5e1;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f59e0b;
+            color: #111827;
+            padding: 13px 27px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            background: #fbbf24;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 75px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 40px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #1f2937;
+            padding: 28px;
+            border: 1px solid #374151;
+            border-radius: 14px;
+            transition: .2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #f59e0b;
+        }
+
+        .card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #fbbf24;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .about {
+            background: #0b1120;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            color: #cbd5e1;
+        }
+
+        .tech-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .tech-list span {
+            background: #273449;
+            color: #fbbf24;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #070c16;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 12px;
+            }
+
+            section {
+                padding: 55px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☕ Kafe Yönetim Sistemi</div>
+
+    <nav>
+        <a href="#anasayfa">Ana Sayfa</a>
+        <a href="#ozellikler">Bölümler</a>
+        <a href="#hakkimizda">Hakkında</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero" id="anasayfa">
+        <span>MODERN KAFE YÖNETİMİ</span>
+
+        <h1>Kafe Yönetim Sistemi</h1>
+
+        <p>
+            Kafe işletmelerinin yönetim süreçlerini tek bir sistem
+            altında bir araya getirmeyi amaçlayan kullanıcı dostu
+            yönetim projesi.
+        </p>
+
+        <a href="#ozellikler" class="btn">
+            Projeyi Keşfet
+        </a>
+    </section>
+
+    <section id="ozellikler">
+
+        <h2 class="section-title">Sistem Bölümleri</h2>
+
+        <p class="section-description">
+            Proje içerisinde yer alan temel kullanıcı ve yönetim bölümleri.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">👨‍💼</div>
+                <h3>Yönetici Paneli</h3>
+                <p>
+                    Yönetim işlemleri için ayrılmış admin bölümünü
+                    içerir.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🧑‍🍳</div>
+                <h3>Garson Bölümü</h3>
+                <p>
+                    Garson kullanıcılarına yönelik sistem bölümüdür.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">💳</div>
+                <h3>Kasiyer Bölümü</h3>
+                <p>
+                    Kasa ve ödeme süreçlerine yönelik kullanıcı
+                    bölümüdür.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📋</div>
+                <h3>Devam Takibi</h3>
+                <p>
+                    Projede bulunan attendance modülü üzerinden
+                    devam takibi işlemlerine yönelik yapı.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about" id="hakkimizda">
+
+        <h2 class="section-title">Proje Hakkında</h2>
+
+        <div class="about-content">
+            <p>
+                Kafe Yönetim Sistemi, kafe işletmelerindeki farklı
+                kullanıcı bölümlerini bir araya getirmek amacıyla
+                geliştirilmiş bir web projesidir.
+                Yönetici, garson ve kasiyer bölümleri ile
+                düzenli bir sistem yapısı sunmayı hedefler.
+            </p>
+
+            <div class="tech-list">
+                <span>PHP</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>MySQL</span>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Kafe Yönetim Sistemi | Tüm Hakları Saklıdır.</p>
+    <p>Web Tabanlı Kafe Yönetim Projesi</p>
+</footer>
+
+</body>
+</html>
